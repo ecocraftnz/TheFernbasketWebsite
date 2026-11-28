@@ -217,6 +217,29 @@ describe the image shown. When it is re-shot, change that alt to "The
 Settings screen. Under Privacy, the Data & privacy row is highlighted, above
 Export my data."
 
+## Website analytics (opt-in)
+
+The website, not the app, can use Google Analytics (`G-5GZH965YJ4`), and only
+after a visitor taps Accept on the cookie notice. The app stays analytics-free,
+and the privacy policy says so in "The short version", "What we deliberately
+don't collect" and its own "Our website" section.
+
+- Every page's footer has `<a href="#" data-fb-cookie-settings>Cookie
+  settings</a>`, next to Privacy. It is part of the shared footer, so
+  `tools/check-chrome.mjs` holds it identical on every page.
+- The notice, its styles and its script come from the owner's
+  `fern-basket-analytics-consent.html`, used as given, once per page just
+  before `</body>`. Its privacy link points at `/PrivacyPolicy/`. Never add
+  Google's own gtag snippet anywhere: the notice's script is the only thing
+  that may load `googletagmanager.com`.
+- There is no Content Security Policy on the site (no `_headers`, no meta
+  tag). If one is added, it must allow `https://www.googletagmanager.com` for
+  scripts and `https://*.google-analytics.com` and
+  `https://*.analytics.google.com` for connections.
+- The policy's version string must still equal the app's `POLICY_VERSION`
+  (`src/data/policy.ts` in the app repo). Bumping it here for the website
+  section means bumping it there too.
+
 ## Who makes it
 
 The homepage carries one note from the maker (`#who`, between the walkthrough
