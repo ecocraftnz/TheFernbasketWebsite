@@ -37,6 +37,7 @@ const BLOCKS = [
   ['chrome stylesheet', /<link rel="stylesheet" href="\/chrome\.css">/],
   ['theme script (head)', /<script>\s*\(function \(\) \{\s*try \{[\s\S]*?<\/script>/],
   ['fonts', /<link href="https:\/\/fonts\.googleapis\.com[^>]*>/],
+  ['cookie notice script', /<script src="\/consent\.js" defer><\/script>\s*<\/body>/],
 ];
 
 // Whitespace between tags differs with indentation depth; compare the markup

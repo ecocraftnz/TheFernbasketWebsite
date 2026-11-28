@@ -19,6 +19,7 @@ Everything that gets published lives in `public/`. Nothing else does.
 | `public/PrivacyPolicy/index.html` | The published privacy policy (version `2026-10-04`; the app records consents against that exact string, `POLICY_VERSION` in its `src/data/policy.ts`) |
 | `public/TermsOfUse/index.html` | The published Terms of Use, at `/TermsOfUse/`, which the app's Premium screen links to (`TERMS_OF_USE_URL`). Published from the app repo's `TERMS_OF_USE.md`, naming the operator only as a sole trader |
 | `public/delete-account/index.html` | How to delete an account, at `/delete-account/`, which the app's policy and Google Play point to |
+| `public/consent.js` | The cookie notice and opt-in Google Analytics for the website. See "Website analytics (opt-in)" |
 | `public/styles.css` | What long-form text needs (the policy layout, tables). Only the text pages link it, after `chrome.css` |
 | `concepts/cards/template.html` | The source of the six "What the app does" card animations. `tools/build-cards.py` copies the hero's produce drawings and basket into it and writes both the prototype and the homepage's copy |
 | `tools/build-cards.py` | Rebuilds the card animations after a change to the template: `python3 tools/build-cards.py`, then commit both outputs. Never edit the generated blocks in `index.html` by hand |
@@ -216,6 +217,39 @@ image's alt text describes the old screen on purpose, because alt text must
 describe the image shown. When it is re-shot, change that alt to "The
 Settings screen. Under Privacy, the Data & privacy row is highlighted, above
 Export my data."
+
+## Website analytics (opt-in)
+
+The website, not the app, can use Google Analytics (`G-5GZH965YJ4`), and only
+after a visitor taps Accept on the cookie notice. The app stays analytics-free,
+and the privacy policy says so in "The short version", "What we deliberately
+don't collect" and its own "Our website" section.
+
+- Every page's footer has `<a href="#" data-fb-cookie-settings>Cookie
+  settings</a>`, next to Privacy. It is part of the shared footer, so
+  `tools/check-chrome.mjs` holds it identical on every page.
+- `public/consent.js` builds the notice and is the only thing that may load
+  `googletagmanager.com`. Each page links it once, just before `</body>`, and
+  `tools/check-chrome.mjs` fails if a page lacks it. The notice's styles are
+  in `chrome.css` ("Cookie notice"). Never add Google's own gtag snippet to a
+  page.
+- How it behaves: nothing from Google loads until Accept. The choice is kept
+  in `localStorage` as `fb-consent` (`granted` or `denied`), so the notice
+  shows once. "Cookie settings" opens it again. No thanks after Accept stops
+  collection on that page and removes the `_ga` cookies. Google signals and
+  ad personalisation are off in the `config` call, and consent mode denies
+  all ad storage.
+- Its privacy link is `/PrivacyPolicy/`. The owner's brief named a file,
+  `fern-basket-analytics-consent.html`, that never reached the session that
+  built this; the owner then asked for the notice to be written to the brief
+  instead (28 Nov 2026).
+- There is no Content Security Policy on the site (no `_headers`, no meta
+  tag). If one is added, it must allow `https://www.googletagmanager.com` for
+  scripts and `https://*.google-analytics.com` and
+  `https://*.analytics.google.com` for connections.
+- The policy's version string must still equal the app's `POLICY_VERSION`
+  (`src/data/policy.ts` in the app repo). Bumping it here for the website
+  section means bumping it there too.
 
 ## Who makes it
 
