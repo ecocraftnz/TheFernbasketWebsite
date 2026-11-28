@@ -161,6 +161,35 @@ h3 { margin:0 0 8px; font-weight:800; letter-spacing:-.01em; font-size:clamp(17p
   .footer { justify-content:flex-start; }
 }
 
+/* ---- Cookie notice (consent.js builds it; nothing from Google loads until
+   Accept). A card pinned to the bottom of the screen, clear of the edges, in
+   the page's own tokens so it follows light and dark. While it is open the
+   page gets room at the bottom, so the footer's links stay reachable. ------- */
+.fb-cookie {
+  position:fixed; z-index:20; left:var(--page-x); right:var(--page-x); bottom:16px;
+  max-width:560px; margin:0 auto; padding:20px 24px;
+  background:var(--surface); color:var(--text); border:1px solid var(--rule); border-radius:16px;
+  box-shadow:var(--shadow-paper);
+  animation:fb-in .4s ease-out both;
+}
+.fb-cookie[hidden] { display:none; }
+.fb-cookie-title { margin:0; font-size:16px; line-height:24px; font-weight:800; letter-spacing:-.01em; }
+.fb-cookie-title:focus { outline:none; }
+.fb-cookie-text { margin:4px 0 0; font-size:14px; line-height:20px; color:var(--muted); }
+.fb-cookie-text a { text-decoration:underline; text-underline-offset:3px; }
+.fb-cookie-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.fb-cookie-btn {
+  flex:1 1 120px; min-height:48px; padding:0 16px; border-radius:12px;
+  font:700 15px/1 var(--font-body); cursor:pointer;
+}
+.fb-cookie-no { background:var(--surface); color:var(--text); border:1px solid var(--rule); }
+.fb-cookie-yes { background:var(--accent); color:var(--on-accent); border:1px solid var(--accent); }
+.fb-cookie-btn:hover { opacity:.9; }
+html.fb-cookie-open body { padding-bottom:220px; }
+@media (max-width: 560px) {
+  .fb-cookie { left:12px; right:12px; bottom:12px; padding:16px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation:none !important; transition:none !important; }
 }
