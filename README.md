@@ -17,7 +17,7 @@ Everything that gets published lives in `public/`. Nothing else does.
 | `public/chrome.css` | The chrome every page shares: tokens, fonts, top bar, logo mark, watermarks, footer, headings. Change these here, never in a page |
 | `public/index.html` | The marketing page: links `chrome.css`, then its own `<style>` for the hero animation and content sections |
 | `public/PrivacyPolicy/index.html` | The published privacy policy (version `2026-10-04`; the app records consents against that exact string, `POLICY_VERSION` in its `src/data/policy.ts`) |
-| `public/TermsOfUse/index.html` | The published Terms of Use, at `/TermsOfUse/`, which the app's Premium screen links to (`TERMS_OF_USE_URL`). Published from the app repo's `TERMS_OF_USE.md`, naming the operator only as a sole trader |
+| `public/TermsOfUse/index.html` | The published Terms of Use, at `/TermsOfUse/`, which the app's Premium screen links to (`TERMS_OF_USE_URL`). Published from the app repo's `TERMS_OF_USE.md`, naming the operator as fourB Collective Ltd, with no address |
 | `public/delete-account/index.html` | How to delete an account, at `/delete-account/`, which the app's policy and Google Play point to |
 | `public/consent.js` | The cookie notice and opt-in Google Analytics for the website. See "Website analytics (opt-in)" |
 | `public/styles.css` | What long-form text needs (the policy layout, tables). Only the text pages link it, after `chrome.css` |
@@ -151,13 +151,12 @@ account and Support (the contact email). The footer is part of the chrome, so
 a new link goes into every page in the same commit.
 
 **Legal entity and contact email** — the published policy deliberately does
-NOT carry the operator's personal name or street address. It is a residential
-address, the app has not launched, and the page is indexed by Google. The
-policy identifies the operator as "The Fern Basket", a sole trader in New
-Zealand, gives `support@thefernbasket.com`, and says the full registered name
-and postal address are available on request. Replace that with a non-
-residential postal address (PO Box or registered office) before launch, then
-restore a full identity block.
+NOT carry the operator's personal name or street address. Since 1 Dec 2026
+the policy and the Terms name the operator as fourB Collective Ltd, based in
+New Zealand (the owner's wording), give `support@thefernbasket.com`, and say
+the postal address is available on request. Never add a street address: the
+owner does not want one published. If a PO Box or business address is ever
+set up, it can go in the Contact section.
 
 **The privacy policy page itself** — done. `public/PrivacyPolicy/index.html`
 publishes the app's `PRIVACY_POLICY.md` (from `ecocraftnz/basket-trans-tasman`)
@@ -180,8 +179,8 @@ The EU representative paragraph was dropped (the draft said to delete it if
 not applicable — the app isn't offered to EU/EEA users specifically).
 
 **The Terms of Use page** — done. `public/TermsOfUse/index.html` publishes the
-app's `TERMS_OF_USE.md` word for word, with the operator named only as "The
-Fern Basket", a sole trader in New Zealand, for the same reason as the policy.
+app's `TERMS_OF_USE.md` word for word, with the operator named as fourB
+Collective Ltd and no address, for the same reason as the policy.
 Its date line is the source's "Last updated". The app's Premium screen opens
 this exact address, so the path never changes.
 
@@ -256,8 +255,8 @@ don't collect" and its own "Our website" section.
 The homepage carries one note from the maker (`#who`, between the walkthrough
 and the FAQ), in the owner's own words, first name only, added 23 Oct 2026 at
 the owner's request. It is the one place on the site a person is named: the
-privacy policy and Terms still identify the operator only as a sole trader,
-and no surname or address appears anywhere. It gives
+privacy policy and Terms name the operator as fourB Collective Ltd, and no
+surname or address appears anywhere. It gives
 `support@thefernbasket.com`, the one address the whole site uses.
 
 ## Keeping copy in step with the app
