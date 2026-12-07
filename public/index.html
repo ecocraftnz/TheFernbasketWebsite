@@ -155,10 +155,10 @@
         },
         {
           "@type": "Question",
-          "name": "When is it coming to the App Store and Google Play?",
+          "name": "Where can I get The Fern Basket?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It is not published yet. When it is, the download links will appear at the top of this page."
+            "text": "On Google Play, for Android phones. It isn't on the App Store yet, so there is no iPhone version for now."
           }
         }
       ]
@@ -168,7 +168,10 @@
       "@id": "https://thefernbasket.com/#app",
       "name": "The Fern Basket",
       "applicationCategory": "ShoppingApplication",
-      "operatingSystem": "iOS, Android",
+      "operatingSystem": "Android",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=nz.co.ecocraft.baskettranstasman",
+      "installUrl": "https://play.google.com/store/apps/details?id=nz.co.ecocraft.baskettranstasman",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NZD" },
       "inLanguage": "en-NZ",
       "description": "Turns a recipe link, a photo of a cookbook page or a video into one tidy shopping list, merging repeated ingredients and sorting the list by aisle.",
       "screenshot": [
@@ -244,15 +247,6 @@
     color:var(--muted); text-wrap:pretty; animation:fb-in .7s ease-out .1s both;
   }
   .cta { margin-top:24px; display:flex; flex-direction:column; align-items:flex-start; gap:8px; animation:fb-in .7s ease-out .2s both; }
-  .btn {
-    display:inline-flex; align-items:center; justify-content:center; min-height:56px; padding:16px 32px;
-    border-radius:16px; background:var(--accent); color:var(--on-accent); font-weight:700; font-size:16px; line-height:20px;
-    text-decoration:none; box-shadow:0 12px 24px rgba(23,81,59,.35); /* the app's primaryButtonShadow */ transition:transform .18s ease, opacity .18s ease;
-  }
-  .btn:hover { transform:translateY(-2px); opacity:.92; color:var(--on-accent); }
-  /* Not a link yet: quieter, and no hover lift, so it does not promise a click. */
-  .btn-soon { background:var(--surface); color:var(--text); box-shadow:inset 0 0 0 1px var(--rule); cursor:default; }   /* the app's secondary button: 1px border, no shadow */
-  .btn-soon:hover { transform:none; opacity:1; color:var(--text); }
   .note { font-size:14px; line-height:20px; color:var(--muted); }
 
   /* Store badges. Android first, so Google Play takes the filled style. Both
@@ -613,28 +607,26 @@
       <p class="hero-lede">Add a recipe, make it your own, put it in your basket and go shopping. That's the whole app.</p>
 
       <!--
-        PLACEHOLDER: there are no store listings yet. "Coming soon" is a label,
-        not a link, and the two store badges are real, working links that point
-        at the FAQ entry explaining when the app ships (an href="#" is a dead
-        end for a visitor and an empty link to a crawler). When a listing
-        exists:
-          1. Point that badge's href at the listing URL and drop `is-placeholder`.
+        Google Play is live (7 Dec 2026): its badge links to the listing.
+        PLACEHOLDER: the App Store badge. There is no iPhone build yet, so it
+        is a working link to the FAQ entry about where to get the app (an
+        href="#" is a dead end for a visitor and an empty link to a crawler).
+        When there is an App Store listing:
+          1. Point its href at the listing URL and drop `is-placeholder`.
           2. Change its kicker from "Coming to" to "Get it on".
-          3. Reword the FAQ answer to "When is it coming to the App Store and
-             Google Play?" (markup and JSON-LD mirror each other) and the
-             footer note, which both say it is not published yet.
+          3. Update the FAQ answer "Where can I get The Fern Basket?" (markup
+             and JSON-LD mirror each other), the footer note on every page,
+             the hero note, and `operatingSystem` in the JSON-LD.
         Identifiers for building the URLs, from the app's app.json:
           iOS bundle id   nz.co.ecocraft.baskettranstasman
           Android package nz.co.ecocraft.baskettranstasman
       -->
       <div class="cta">
-        <span class="btn btn-soon">Coming soon</span>
-        <p class="note">Free, with optional Premium. Android first.</p>
         <div class="stores">
-          <a class="store store-primary is-placeholder" href="#faq">
+          <a class="store store-primary" href="https://play.google.com/store/apps/details?id=nz.co.ecocraft.baskettranstasman">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00A0FF" d="M4 2.2 14.2 12 4 21.8Z"></path><path fill="#00C853" d="M4 2.2 17.6 9.3 14.2 12Z"></path><path fill="#FF3A44" d="M4 21.8 17.6 14.7 14.2 12Z"></path><path fill="#FFBC00" d="M17.6 9.3 20.6 12 17.6 14.7 14.2 12Z"></path></svg>
             <span class="lines">
-              <span class="kicker">Coming to</span>
+              <span class="kicker">Get it on</span>
               <span class="name">Google Play</span>
             </span>
           </a>
@@ -646,6 +638,7 @@
             </span>
           </a>
         </div>
+        <p class="note">Free, with optional Premium. On Android now.</p>
       </div>
     </div>
 
@@ -1160,9 +1153,9 @@
         </details>
 
         <details>
-          <summary><h3>When is it coming to the App Store and Google Play?</h3></summary>
-          <p>It is not published yet. When it is, the download links will appear at the top of this
-          page.</p>
+          <summary><h3>Where can I get The Fern Basket?</h3></summary>
+          <p>On <a href="https://play.google.com/store/apps/details?id=nz.co.ecocraft.baskettranstasman">Google Play</a>, for Android phones. It isn't on the App
+          Store yet, so there is no iPhone version for now.</p>
         </details>
 
       </div>
@@ -1172,7 +1165,7 @@
 
 <footer class="footer">
   <div class="footer-inner">
-    <span>Not on the app stores yet. Download links will go on the home page when it's out. Prices are estimates, not quotes.</span>
+    <span>Now on <a href="https://play.google.com/store/apps/details?id=nz.co.ecocraft.baskettranstasman">Google Play</a> for Android. Prices are estimates, not quotes.</span>
     <span class="footer-links">
       <a href="/">Home</a>
       <a href="/#how-it-works">How it works</a>
