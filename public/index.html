@@ -250,6 +250,30 @@
   .cta { margin-top:24px; display:flex; flex-direction:column; align-items:flex-start; gap:8px; animation:fb-in .7s ease-out .2s both; }
   .note { font-size:14px; line-height:20px; color:var(--muted); }
 
+  /* Instagram, for people not ready to install. Two places, both quieter
+     than the Google Play badge: a small line under the store badges, and a
+     slim band at the end of the page. The glyph keeps its shape and stays in
+     the text colour (black in light, white in dark), as Instagram's brand
+     rules ask, and lifts a little on hover. The footer of every page has the
+     same link (chrome.css, .social). */
+  .follow { margin:4px 0 0; display:flex; flex-wrap:wrap; align-items:center; column-gap:6px; font-size:14px; line-height:20px; color:var(--muted); }
+  .follow a { display:inline-flex; align-items:center; gap:6px; min-height:44px; color:var(--text); font-weight:700; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; }
+  .follow a:hover { color:var(--text); text-decoration-color:currentColor; }
+  .follow svg, .follow-btn svg { flex:none; transition:transform .25s cubic-bezier(.34,1.56,.64,1); }
+  .follow svg { width:18px; height:18px; }
+  .follow a:hover svg, .follow a:focus-visible svg, .follow-btn:hover svg, .follow-btn:focus-visible svg { transform:translateY(-2px) rotate(-8deg) scale(1.08); }
+  .follow-band { padding-top:clamp(40px,6vw,64px); padding-bottom:clamp(40px,6vw,64px); }
+  .follow-inner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px; }
+  .follow-inner .kicker { margin:0 0 8px; font:700 12px/16px var(--font-body); letter-spacing:.18em; text-transform:uppercase; color:var(--accent); }
+  .follow-inner h2 { margin:0 0 8px; font-size:clamp(20px,2.2vw,28px); }   /* smaller than the page's section titles */
+  .content .follow-btn {
+    display:inline-flex; align-items:center; gap:12px; min-height:56px; padding:0 24px; border-radius:16px;
+    background:var(--surface); color:var(--text); box-shadow:inset 0 0 0 1px var(--rule);
+    font-weight:700; font-size:16px; text-decoration:none;
+  }
+  .content .follow-btn:hover { color:var(--text); box-shadow:inset 0 0 0 1px var(--accent); }
+  .follow-btn svg { width:22px; height:22px; }
+
   /* Store badges. Android first, so Google Play takes the filled style. Both
      link to the FAQ until listings exist (see the markup comment). Named
      .store, not .badge: .badge is the count on the basket. */
@@ -640,6 +664,7 @@
           </a>
         </div>
         <p class="note">Free, with optional Premium. On Android now.</p>
+        <p class="follow">Not ready to install? <a href="https://www.instagram.com/thefernbasket/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.35" cy="6.65" r="1.25" fill="currentColor"/></svg>Follow along on Instagram</a></p>
       </div>
     </div>
 
@@ -1160,6 +1185,17 @@
         </details>
 
       </div>
+    </div>
+  </section>
+
+  <section class="band follow-band" id="follow">
+    <div class="inner follow-inner">
+      <div>
+        <p class="kicker">Not ready to install?</p>
+        <h2>Follow along on Instagram</h2>
+        <p>See what's new with The Fern Basket.</p>
+      </div>
+      <a class="follow-btn" href="https://www.instagram.com/thefernbasket/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.35" cy="6.65" r="1.25" fill="currentColor"/></svg>Follow @thefernbasket</a>
     </div>
   </section>
 </main>
