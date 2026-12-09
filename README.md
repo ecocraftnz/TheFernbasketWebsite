@@ -150,9 +150,14 @@ The identifiers for building those URLs, from the app's `app.json`:
 | iOS bundle id | `nz.co.ecocraft.baskettranstasman` |
 | Android package | `nz.co.ecocraft.baskettranstasman` |
 
-**Footer links** — all real: Home, How it works, Privacy, Terms, Delete
-account and Support (the contact email). The footer is part of the chrome, so
-a new link goes into every page in the same commit.
+**Footer links:** all real: Home, How it works, Privacy, Cookie settings,
+Terms, Delete account and Support (the contact email), then the social links:
+Instagram (`https://www.instagram.com/thefernbasket/`, since 9 Dec 2026), its
+glyph in the text colour as Instagram's brand rules ask. Facebook and TikTok
+are to follow: copy the Instagram `.social` link, swap the glyph and the name,
+and add the profile URL to the Organization's `sameAs` in the homepage
+JSON-LD. The footer is part of the chrome, so a new link goes into every page
+in the same commit.
 
 **Legal entity and contact email** — the published policy deliberately does
 NOT carry the operator's personal name or street address. Since 1 Dec 2026
