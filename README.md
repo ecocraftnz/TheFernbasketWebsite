@@ -156,7 +156,10 @@ Instagram (`https://www.instagram.com/thefernbasket/`, since 9 Dec 2026), its
 glyph in the text colour as Instagram's brand rules ask. Facebook and TikTok
 are to follow: copy the Instagram `.social` link, swap the glyph and the name,
 and add the profile URL to the Organization's `sameAs` in the homepage
-JSON-LD. The footer is part of the chrome, so a new link goes into every page
+JSON-LD. The homepage also offers Instagram to people not ready to install,
+in two places quieter than the Google Play badge (chosen by the owner, 9 Dec
+2026): a small line under the store badges, and a slim "Follow along on
+Instagram" band at the end of the page. The footer is part of the chrome, so a new link goes into every page
 in the same commit.
 
 **Legal entity and contact email** — the published policy deliberately does
