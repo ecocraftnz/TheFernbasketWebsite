@@ -157,6 +157,19 @@ h3 { margin:0 0 8px; font-weight:800; letter-spacing:-.01em; font-size:clamp(17p
   display:inline-flex; align-items:center; justify-content:center;
   min-width:48px; min-height:48px; padding:0 8px; /* 8px gap = inactive buffer */
 }
+/* Social links. One .social link per network: the network's own glyph, then
+   its name. The glyph keeps its shape and stays in the text colour (black in
+   light, white in dark), as Instagram's brand rules ask, and the whole link
+   is the 48px target. To add Facebook or TikTok, copy the Instagram link in
+   every page's footer, swap the glyph and the name. */
+.footer-social { display:flex; flex-wrap:wrap; gap:8px; margin:0 -8px; }
+.social {
+  display:inline-flex; align-items:center; gap:8px;
+  min-height:48px; padding:0 8px; color:var(--text);
+}
+.social:hover { color:var(--text); }
+.social svg { width:22px; height:22px; flex:none; transition:transform .25s cubic-bezier(.34,1.56,.64,1); }
+.social:hover svg, .social:focus-visible svg { transform:translateY(-2px) rotate(-8deg) scale(1.08); }
 @media (max-width: 560px) {
   .footer { justify-content:flex-start; }
 }
